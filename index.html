@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReviseFli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --netflix-red: #E50914;
+            --netflix-black: #141414;
+            --netflix-dark-grey: #222222;
+            --text-color: #B3B3B3;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--netflix-black);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 1rem 2rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--netflix-black);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--netflix-red);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--white);
+        }
+
+        .search-bar {
+            background-color: var(--netflix-dark-grey);
+            border: 1px solid var(--text-color);
+        }
+
+        .profile-icon {
+            background-color: #007bff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .carousel-container {
+            overflow-x: auto;
+            white-space: nowrap;
+            padding-bottom: 1rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            display: inline-block;
+            width: 250px;
+            margin-right: 1rem;
+            background-color: var(--netflix-dark-grey);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1rem;
+        }
+
+        .progress-bar-container {
+            background-color: rgba(255, 255, 255, 0.2);
+            height: 5px;
+            border-radius: 2px;
+            margin-top: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--netflix-red);
+            border-radius: 2px;
+        }
+
+        .lesson-card {
+            background-color: var(--netflix-dark-grey);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .lesson-card:hover {
+            background-color: #333333;
+        }
+
+        .lesson-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .lesson-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .content-section {
+            background-color: var(--netflix-dark-grey);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .animated-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 0.75rem;
+            padding: 2px;
+            background: linear-gradient(45deg, var(--netflix-red), #ff7e5f);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: 0;
+        }
+
+        .animated-border.blue::before {
+            background: linear-gradient(45deg, #007bff, #00c6ff);
+        }
+
+        .animated-border.purple::before {
+            background: linear-gradient(45deg, #8A2387, #E94057, #F27121);
+        }
+        
+        .animated-border.green::before {
+            background: linear-gradient(45deg, #00ff84, #33cc66);
+        }
+        
+        .animated-border.yellow::before {
+            background: linear-gradient(45deg, #ffcc00, #ff9900);
+        }
+        
+        .animated-border.orange::before {
+            background: linear-gradient(45deg, #ff8c00, #ffa500);
+        }
+        
+        .animated-border.red::before {
+            background: linear-gradient(45deg, #E50914, #ff7e5f);
+        }
+        
+        .animated-border.cyan::before {
+            background: linear-gradient(45deg, #00ffff, #008b8b);
+        }
+        
+        .animated-border.magenta::before {
+            background: linear-gradient(45deg, #ff00ff, #8b008b);
+        }
+        
+        .animated-border.lime::before {
+            background: linear-gradient(45deg, #00ff00, #32cd32);
+        }
+        
+        .animated-border.pink::before {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+        }
+        
+        .animated-border.teal::before {
+            background: linear-gradient(45deg, #008080, #00ced1);
+        }
+
+        .content-box {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="bg-netflix-black text-text-color font-inter">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo"></div>
+        <nav class="flex items-center space-x-6">
+            <a href="#" class="nav-link text-white font-semibold">Meeting-Membox-revision 2</a>
+            <input type="text" placeholder="Search..." class="search-bar px-4 py-2 rounded-full w-64 focus:outline-none focus:ring-2 focus:ring-netflix-red">
+            <div class="profile-icon"></div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div id="lesson-page">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Portuguese Box -->
+                <div class="content-section animated-border">
+                    <div class="content-box flex items-center justify-center h-full">
+                        <p class="text-2xl font-bold text-white text-center">Vou conectar em 15 minutos</p>
+                    </div>
+                </div>
+
+                <!-- English Translation Box -->
+                <div class="content-section animated-border green">
+                    <div class="content-box">
+                        <h2 class="text-xl font-bold text-white mb-2">English Version</h2>
+                        <p>
+                            <span class="bg-yellow-400 text-black px-1 rounded-sm">I will join you in 15 minutes.</span>
+                            <br><br>
+                            This phrase is used to inform someone that you will meet up with them or join them in a short amount of time. It's a very common and direct way to express this intention.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New replicated boxes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- New Portuguese Box -->
+                <div class="content-section animated-border blue">
+                    <div class="content-box flex items-center justify-center h-full">
+                        <p class="text-2xl font-bold text-white text-center">um intervalo de 15 minutos</p>
+                    </div>
+                </div>
+
+                <!-- New English Translation Box -->
+                <div class="content-section animated-border purple">
+                    <div class="content-box">
+                        <h2 class="text-xl font-bold text-white mb-2">English Version</h2>
+                        <p>
+                            <span class="bg-yellow-400 text-black px-1 rounded-sm">a 15-minute break.</span>
+                            <br><br>
+                            This phrase is a direct translation for a short pause or recess. It's often used to indicate a break from an activity, such as work, a class, or a meeting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 8 new lines of boxes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="content-section animated-border orange">
+                    <div class="content-box flex items-center justify-center h-full">
+                        <p class="text-2xl font-bold text-white text-center">Teremos um intervalo de 30 minutos</p>
+                    </div>
+                </div>
+                <div class="content-section animated-border red">
+                    <div class="content-box">
+                        <h2 class="text-xl font-bold text-white mb-2">English Version</h2>
+                        <p>
+                            <span class="bg-yellow-400 text-black px-1 rounded-sm">We will have a 30-minute break.</span>
+                            <br><br>
+                            This phrase is used to announce a future break or pause, often in a group setting like a meeting or class.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="content-section animated-border teal">
+                    <div class="content-box flex items-center justify-center h-full">
+                        <p class="text-2xl font-bold text-white text-center">vamos retomar em 30 minutos</p>
+                    </div>
+                </div>
+                <div class="content-section animated-border pink">
+                    <div class="content-box">
+                        <h2 class="text-xl font-bold text-white mb-2">English Version</h2>
+                        <p>
+                            <span class="bg-yellow-400 text-black px-1 rounded-sm">We will resume in 30 minutes.</span>
+                            <br><br>
+                            This phrase is used to indicate that an activity will restart after a short break. It's a common way to signal the end of a pause.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="content-section animated-border lime">
+                    <div class="content-box flex items-center justify-center h-full">
+                        <p class="text-2xl font-bold text-white text-center">Clique para ingressar a reunião</p>
+                    </div>
+                </div>
+                <div class="content-section animated-border pink">
+                    <div class="content-box">
+                        <h2 class="text-xl font-bold text-white mb-2">English Version</h2>
+                        <p>
+                            <span class="bg-yellow-400 text-black px-1 rounded-sm">Click to join the meeting.</span>
+                            <br><br>
+                            This phrase is a direct instruction used in an online context to prompt a user to join a meeting. It is a common call-to-action on websites and applications.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="content-section animated-border yellow">
+                    <div class="content-box flex items-center justify-center h-full">
+                        <p class="text-2xl font-bold text-white text-center">Batendo a porta - posso entrar? {sim, pode entrar!}</p>
+                    </div>
+                </div>
+                <div class="content-section animated-border cyan">
+                    <div class="content-box">
+                        <h2 class="text-xl font-bold text-white mb-2">English Version</h2>
+                        <p>
+                            <span class="bg-yellow-400 text-black px-1 rounded-sm">Knocking at the door - May I come in? {Please come on in!}</span>
+                            <br><br>
+                            This phrase is a common and polite way to ask for permission to enter a room, with the response offering a welcoming invitation to enter.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="content-section animated-border magenta">
+                    <div class="content-box flex items-center justify-center h-full">
+                        <p class="text-2xl font-bold text-white text-center">Olá pessoal</p>
+                    </div>
+                </div>
+                <div class="content-section animated-border lime">
+                    <div class="content-box">
+                        <h2 class="text-xl font-bold text-white mb-2">English Version</h2>
+                        <p>
+                            1. <span class="bg-yellow-400 text-black px-1 rounded-sm">Hello everyone.</span>
+                            <br>
+                            2. <span class="bg-blue-400 text-black px-1 rounded-sm">Hello guys.</span>
+                            <br><br>
+                            This is a common and versatile greeting used to address a group of people, whether in a formal or informal setting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="content-section animated-border purple">
+                    <div class="content-box flex items-center justify-center h-full">
+                        <p class="text-2xl font-bold text-white text-center">Olá pessoal, vamos começar</p>
+                    </div>
+                </div>
+                <div class="content-section animated-border blue">
+                    <div class="content-box">
+                        <h2 class="text-xl font-bold text-white mb-2">English Version</h2>
+                        <p>
+                            1. <span class="bg-yellow-400 text-black px-1 rounded-sm">Hello everyone, let's begin.</span>
+                            <br>
+                            2. <span class="bg-green-400 text-black px-1 rounded-sm">Hello everyone, let's start.</span>
+                            <br>
+                            3. <span class="bg-cyan-400 text-black px-1 rounded-sm">Hello everyone, let's get started.</span>
+                            <br><br>
+                            This phrase is a common and friendly way to greet a group and announce the start of an activity, a class, or a meeting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="content-section animated-border red">
+                    <div class="content-box flex items-center justify-center h-full">
+                        <p class="text-2xl font-bold text-white text-center">Poderia (em uma pergunta - pedindo para fazer algo ou um favor)</p>
+                    </div>
+                </div>
+                <div class="content-section animated-border pink">
+                    <div class="content-box">
+                        <h2 class="text-xl font-bold text-white mb-2">English Version</h2>
+                        <p>
+                            1. <span class="bg-yellow-400 text-black px-1 rounded-sm">Could you... (in a question - asking to do something or a favor)</span>
+                            <br>
+                            <br>
+                            2. <span class="bg-orange-400 text-black px-1 rounded-sm">Would you mind {verb+ing}... (in a question - asking to do something or a favor)</span>
+                            <br><br>
+                            This phrase is a common and polite way to ask someone to do something for you or to ask for a favor. "Would you mind" is a very elegant and respectful way of making the same request.
+                            <br><br>
+                            Here are two professional examples:
+                            <br>
+                            <span class="bg-green-400 text-black px-1 rounded-sm">Could you please review this proposal before I send it to the client?</span>
+                            <br>
+                            <span class="bg-teal-400 text-black px-1 rounded-sm">Would you mind providing the sales figures for the last quarter?</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="content-section animated-border yellow">
+                    <div class="content-box flex items-center justify-center h-full">
+                        <p class="text-2xl font-bold text-white text-center">Poderia falar mais alto?</p>
+                    </div>
+                </div>
+                <div class="content-section animated-border cyan">
+                    <div class="content-box">
+                        <h2 class="text-xl font-bold text-white mb-2">English Version</h2>
+                        <p>
+                            <span class="bg-yellow-400 text-black px-1 rounded-sm">Excuse me, would you mind speaking louder?</span>
+                            <br><br>
+                            This phrase is a polite way to ask someone to raise their voice so you can hear them better. You can also use "Excuse me" alone to get their attention before making the request.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="content-section animated-border magenta">
+                    <div class="content-box flex items-center justify-center h-full">
+                        <p class="text-2xl font-bold text-white text-center">desculpe mas o som está ruim</p>
+                    </div>
+                </div>
+                <div class="content-section animated-border lime">
+                    <div class="content-box">
+                        <h2 class="text-xl font-bold text-white mb-2">English Version</h2>
+                        <p>
+                            1. <span class="bg-yellow-400 text-black px-1 rounded-sm">Sorry, the sound is bad.</span> (too direct)
+                            <br>
+                            2. <span class="bg-blue-400 text-black px-1 rounded-sm">I'm sorry, the audio quality is poor.</span> (it is okay)
+                            <br>
+                            3. <span class="bg-orange-400 text-black px-1 rounded-sm">Sorry, just to let you know that the sound is coming through low.</span> (very professional tone)
+                            <br><br>
+                            This phrase is used to apologize and inform someone that you are having trouble hearing them due to bad sound quality. The first option is more casual, while the second and third are more formal and professional.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+
+    </main>
+</body>
+</html>
